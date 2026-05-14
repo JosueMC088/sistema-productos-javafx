@@ -1,0 +1,25 @@
+{
+    // Use IntelliSense para saber los atributos posibles.
+    // Mantenga el puntero para ver las descripciones de los existentes atributos.
+    // Para más información, visite: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "App",
+            "projectName": "Practicando Temas_66228adb",
+            "vmArgs": "--module-path /home/josuemc/Imágenes/JavaLibraries/javafx-sdk-25.0.2/lib --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics"
+        
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}",
+            "projectName": "JavaFC Manejo_a8efdbc",
+            "vmArgs": "--module-path /home/josuemc/Imágenes/JavaLibraries/javafx-sdk-25.0.2/lib --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics"
+        }
+    ]
+}
