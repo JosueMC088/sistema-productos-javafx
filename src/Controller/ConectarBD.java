@@ -5,10 +5,11 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConectarBD {
+
     private static ConectarBD instancia;
-    private String user = "jdbc:postgresql://localhost:5432/sistema_bancario";;
-    private String password = "postgres";
-    private String url = "josuefran";
+    private String url = "jdbc:postgresql://localhost:5432/sistema_bancario";
+    private String user = "postgres";
+    private String password = "josuefran";
 
     private ConectarBD() {
     }
@@ -22,7 +23,6 @@ public class ConectarBD {
 
     public Connection conectar() throws SQLException {
         return DriverManager.getConnection(url, user, password);
-
     }
 
 }
