@@ -15,6 +15,10 @@ public class UsuarioDAO {
     private ConectarBD conectarbd = ConectarBD.getInstancia();
     private String sacarDatos = "SELECT * FROM usuarios";
     private String buscardato = "SELECT * FROM usuarios WHERE nombre = ?";
+    private String sql = "UPDATE usuarios " +
+            "SET intentos = intentos + 1, " +
+            "    bloqueado = CASE WHEN intentos >= 3 THEN TRUE ELSE FALSE END " +
+            "WHERE nombre = ?";
 
     public Optional<Usuario> buscarDato(String userBuscado) throws SQLException {
 
@@ -28,7 +32,9 @@ public class UsuarioDAO {
                     Usuario usuario = new Usuario(
                             rs.getInt("id"),
                             rs.getString("nombre"),
-                            rs.getString("password"));
+                            rs.getString("password"),
+                            rs.getInt("intentos"),
+                            rs.getBoolean("bloqueado"));
                     return Optional.of(usuario);
 
                 } else {
@@ -49,11 +55,23 @@ public class UsuarioDAO {
                 listUsuarios.add(new Usuario(
                         rs.getInt("id"),
                         rs.getString("nombre"),
-                        rs.getString("password")));
+                        rs.getString("password"),
+                        rs.getInt("intentos"),
+                        rs.getBoolean("bloqueado")));
             }
         }
 
         return listUsuarios;
+    }
+
+    public void IncrementodeBloqueo(String nombre) throws SQLException {
+        try (Connection con = conectarbd.conectar();
+                PreparedStatement stms = con.prepareStatement(sql)) {
+
+            stms.setString(1, nombre);
+            stms.executeUpdate();
+
+        }
     }
 
 }

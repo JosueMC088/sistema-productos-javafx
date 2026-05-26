@@ -1,8 +1,10 @@
 package Controller;
 
+import java.sql.SQLException;
 import java.util.Optional;
 
 import Dao.UsuarioDAO;
+import Error.UsuarioBloqueadoException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -16,7 +18,7 @@ public class loginController {
     private Button btonEntrar;
 
     @FXML
-    private void Iniciar() {
+    private void Iniciar() throws UsuarioBloqueadoException {
 
         // Confirmacion de Campos llenos
         if (txtContraseña.getText().isBlank() || txtUsuario.getText().isBlank()) {
@@ -35,10 +37,21 @@ public class loginController {
         try {
             UsuarioDAO daoUser = new UsuarioDAO();
             Optional<Usuario> resul = daoUser.buscarDato(usuario);
+
+            // Que si halla datos
             if (resul.isPresent()) {
                 Usuario usuarioEncontrado = resul.get();
-                System.out.println("Nombre: " + usuarioEncontrado.getNombre() + "  |Contraseña: "
-                        + usuarioEncontrado.getPassword());
+
+                // Si el usuario esta bloqueado
+                if (usuarioEncontrado.isBloqueado()) {
+                    throw new UsuarioBloqueadoException("El usuario " + usuario + " Esta bloqueado por seguridad");
+                }
+                if (usuarioEncontrado.getPassword() == contraseña) {
+                    System.err.println("Acceso correcto...");
+
+                } else {
+                    daoUser.IncrementodeBloqueo(usuario);
+                }
 
             } else {
                 Alert alerta = new Alert(AlertType.WARNING);
@@ -46,11 +59,25 @@ public class loginController {
                 alerta.setContentText("usuario o contraseña incorrecta");
                 alerta.setHeaderText("Credneciales incorrectas");
                 alerta.showAndWait();
+
                 return;
             }
 
-        } catch (Exception e) {
+        } catch (UsuarioBloqueadoException e) {
 
+            Alert alerta = new Alert(AlertType.WARNING);
+            alerta.setTitle("Acceso Denegado");
+            alerta.setHeaderText("Cuenta Suspendida");
+            alerta.setContentText(e.getMessage()); // Usa el mensaje que escribiste en el throw
+            alerta.showAndWait();
+
+        } catch (SQLException e) {
+
+            Alert alerta = new Alert(AlertType.ERROR);
+            alerta.setTitle("Error del Sistema");
+            alerta.setHeaderText("Servidor no disponible");
+            alerta.setContentText("No se pudo conectar con la base de datos de PostgreSQL.");
+            alerta.showAndWait();
         }
 
     }
