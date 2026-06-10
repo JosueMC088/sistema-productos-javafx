@@ -7,10 +7,12 @@ public class Usuario {
     private int intentos;
     private boolean bloqueado;
 
-    public Usuario(int id, String nombre, String password, int intentos, boolean bloequedo) {
+    public Usuario(int id, String nombre, String password, int intentos, boolean bloqueado) {
         this.id = id;
         this.nombre = nombre;
         this.password = password;
+        this.intentos = intentos;
+        this.bloqueado = bloqueado;
     }
 
     public int getIntentos() {

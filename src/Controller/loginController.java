@@ -18,7 +18,7 @@ public class loginController {
     private Button btonEntrar;
 
     @FXML
-    private void Iniciar() throws UsuarioBloqueadoException {
+    private void Iniciar() {
 
         // Confirmacion de Campos llenos
         if (txtContraseña.getText().isBlank() || txtUsuario.getText().isBlank()) {
@@ -46,11 +46,17 @@ public class loginController {
                 if (usuarioEncontrado.isBloqueado()) {
                     throw new UsuarioBloqueadoException("El usuario " + usuario + " Esta bloqueado por seguridad");
                 }
-                if (usuarioEncontrado.getPassword() == contraseña) {
+                if (usuarioEncontrado.getPassword().equals(contraseña)) {
                     System.err.println("Acceso correcto...");
 
                 } else {
                     daoUser.IncrementodeBloqueo(usuario);
+                    Alert alerta = new Alert(AlertType.ERROR);
+                    alerta.setTitle("Contraseña Incorrecta");
+                    alerta.setHeaderText("Credenciales inválidas");
+                    alerta.setContentText("La contraseña no coincide. Intento registrado.");
+                    alerta.showAndWait();
+                    return;
                 }
 
             } else {

@@ -18,7 +18,7 @@ public class UsuarioDAO {
     private String sql = "UPDATE usuarios " +
             "SET intentos = intentos + 1, " +
             "    bloqueado = CASE WHEN intentos >= 3 THEN TRUE ELSE FALSE END " +
-            "WHERE nombre = ?";
+            "WHERE nombre = ? AND bloqueado = FALSE";
 
     public Optional<Usuario> buscarDato(String userBuscado) throws SQLException {
 
