@@ -6,13 +6,19 @@ public class Usuario {
     private String password;
     private int intentos;
     private boolean bloqueado;
+    private boolean admin;
 
-    public Usuario(int id, String nombre, String password, int intentos, boolean bloqueado) {
+    public Usuario(int id, String nombre, String password, int intentos, boolean bloqueado, boolean admin) {
         this.id = id;
         this.nombre = nombre;
         this.password = password;
         this.intentos = intentos;
         this.bloqueado = bloqueado;
+        this.admin = admin;
+    }
+
+    public boolean isAdmin() {
+        return admin;
     }
 
     public int getIntentos() {

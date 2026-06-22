@@ -1,4 +1,4 @@
-package Dao;
+package DAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,7 +11,7 @@ import java.util.Optional;
 import Controller.ConectarBD;
 import Controller.Usuario;
 
-public class UsuarioDAO {
+public class DaoUsuario {
     private ConectarBD conectarbd = ConectarBD.getInstancia();
     private String sacarDatos = "SELECT * FROM usuarios";
     private String buscardato = "SELECT * FROM usuarios WHERE nombre = ?";
@@ -34,7 +34,9 @@ public class UsuarioDAO {
                             rs.getString("nombre"),
                             rs.getString("password"),
                             rs.getInt("intentos"),
-                            rs.getBoolean("bloqueado"));
+                            rs.getBoolean("bloqueado"),
+                            rs.getBoolean("admin"));
+
                     return Optional.of(usuario);
 
                 } else {
@@ -57,7 +59,8 @@ public class UsuarioDAO {
                         rs.getString("nombre"),
                         rs.getString("password"),
                         rs.getInt("intentos"),
-                        rs.getBoolean("bloqueado")));
+                        rs.getBoolean("bloqueado"),
+                        rs.getBoolean("admin")));
             }
         }
 

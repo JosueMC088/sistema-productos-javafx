@@ -3,7 +3,7 @@ package Controller;
 import java.sql.SQLException;
 import java.util.Optional;
 
-import Dao.UsuarioDAO;
+import DAO.DaoUsuario;
 import Error.UsuarioBloqueadoException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -35,19 +35,22 @@ public class loginController {
         String contraseña = txtContraseña.getText();
 
         try {
-            UsuarioDAO daoUser = new UsuarioDAO();
+            DaoUsuario daoUser = new DaoUsuario();
             Optional<Usuario> resul = daoUser.buscarDato(usuario);
 
-            // Que si halla datos
             if (resul.isPresent()) {
                 Usuario usuarioEncontrado = resul.get();
 
-                // Si el usuario esta bloqueado
                 if (usuarioEncontrado.isBloqueado()) {
                     throw new UsuarioBloqueadoException("El usuario " + usuario + " Esta bloqueado por seguridad");
                 }
                 if (usuarioEncontrado.getPassword().equals(contraseña)) {
-                    System.err.println("Acceso correcto...");
+                    if (usuarioEncontrado.isAdmin()) {
+                        System.out.println("Vista de administrador..");
+
+                    } else {
+                        System.out.println("Vista de usuario...");
+                    }
 
                 } else {
                     daoUser.IncrementodeBloqueo(usuario);
@@ -74,7 +77,7 @@ public class loginController {
             Alert alerta = new Alert(AlertType.WARNING);
             alerta.setTitle("Acceso Denegado");
             alerta.setHeaderText("Cuenta Suspendida");
-            alerta.setContentText(e.getMessage()); // Usa el mensaje que escribiste en el throw
+            alerta.setContentText(e.getMessage());
             alerta.showAndWait();
 
         } catch (SQLException e) {
