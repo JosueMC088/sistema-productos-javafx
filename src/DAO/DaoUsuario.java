@@ -19,6 +19,7 @@ public class DaoUsuario {
             "SET intentos = intentos + 1, " +
             "    bloqueado = CASE WHEN intentos >= 3 THEN TRUE ELSE FALSE END " +
             "WHERE nombre = ? AND bloqueado = FALSE";
+    private String sqlUpdate = "UPDATE usuarios SET bloqueado =? WHERe nombre = ?";
 
     public Optional<Usuario> buscarDato(String userBuscado) throws SQLException {
 
@@ -77,4 +78,14 @@ public class DaoUsuario {
         }
     }
 
+    public void Desbloqueo(String nombre) throws SQLException {
+        try (Connection con = conectarbd.conectar();
+                PreparedStatement stms = con.prepareStatement(sqlUpdate)) {
+            stms.setBoolean(1, false);
+            stms.setString(2, nombre);
+            stms.executeUpdate();
+            System.out.println("Usuario " + nombre + "desbloqueado..");
+
+        }
+    }
 }
