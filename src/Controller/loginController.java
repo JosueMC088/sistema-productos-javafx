@@ -1,15 +1,20 @@
 package Controller;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
 
 import DAO.DaoUsuario;
 import Error.UsuarioBloqueadoException;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
+import javafx.stage.Stage;
 
 public class loginController {
     @FXML
@@ -18,7 +23,7 @@ public class loginController {
     private Button btonEntrar;
 
     @FXML
-    private void Iniciar() {
+    private void Iniciar() throws IOException {
 
         // Confirmacion de Campos llenos
         if (txtContraseña.getText().isBlank() || txtUsuario.getText().isBlank()) {
@@ -47,6 +52,7 @@ public class loginController {
                 if (usuarioEncontrado.getPassword().equals(contraseña)) {
                     if (usuarioEncontrado.isAdmin()) {
                         System.out.println("Vista de administrador..");
+                        cambiarPantalla("/View/VistaUsuario.fxml", "Produtos");
 
                     } else {
                         System.out.println("Vista de usuario...");
@@ -89,5 +95,30 @@ public class loginController {
             alerta.showAndWait();
         }
 
+    }
+
+    private void cambiarPantalla(String fxmlPath, String titulo) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent root = loader.load();
+
+            Stage stage = (Stage) btonEntrar.getScene().getWindow();
+
+            Scene nuevaventana = new Scene(root);
+            stage.setScene(nuevaventana);
+            stage.setTitle(titulo);
+            stage.centerOnScreen();
+            stage.show();
+
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+            Alert alert = new Alert(AlertType.WARNING);
+            alert.setTitle("Error en Pantalla");
+            alert.setHeaderText("No se pudo cargar la Vista");
+            alert.setContentText("Revisar la ruta de acceso de vista");
+            alert.showAndWait();
+
+        }
     }
 }
