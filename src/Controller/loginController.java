@@ -23,21 +23,7 @@ import javafx.stage.Stage;
 public class loginController {
 
     // Creacion de la bitacora logger
-    private static final Logger milogger = Logger.getLogger(loginController.class.getName());
-    static {
-        try {
-            // Creacion del logger y el true es para que escribaja abajo y no elimine
-            FileHandler mifiHandler = new FileHandler("bitacora_login.log", true);
-            // Formato legible
-            mifiHandler.setFormatter(new SimpleFormatter());
-            // Se registra el manejador
-            milogger.addHandler(mifiHandler);
-
-        } catch (IOException e) {
-            System.err.println("CRITICO: No se pudo guardar en la bitacora");
-
-        }
-    }
+    private static final Logger milogger = GestorLog.getLogger(loginController.class);
 
     @FXML
     private TextField txtUsuario, txtContraseña;

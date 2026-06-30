@@ -3,6 +3,10 @@ package Controller;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
+import java.util.logging.FileHandler;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.logging.SimpleFormatter;
 
 import DAO.DaoUsuario;
 import javafx.collections.FXCollections;
@@ -17,6 +21,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 public class UsuarioController implements Initializable {
+    private static final Logger milogger = GestorLog.getLogger(UsuarioController.class);
 
     // Variables Necesarias
     @FXML
@@ -56,6 +61,9 @@ public class UsuarioController implements Initializable {
     private void onDesbloqueo() throws SQLException {
         Usuario seleccionado = tablaUsuario.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
+            // registro en bitacora
+            milogger.log(Level.WARNING, "No se selecciono un usuario");
+
             Alert alerta = new Alert(AlertType.INFORMATION);
             alerta.setTitle("Error de operacion");
             alerta.setContentText("Selecciona un usario a desbloquear");
@@ -65,6 +73,7 @@ public class UsuarioController implements Initializable {
             return;
 
         } else {
+            milogger.log(Level.INFO, "Usuario " + seleccionado.getNombre() + " desbloqueado");
             dao.Desbloqueo(seleccionado.getNombre());
             refrescarTabla();
 
