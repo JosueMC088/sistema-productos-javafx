@@ -4,3 +4,11 @@ jun 30, 2026 11:46:45 A.M. Controller.UsuarioController onDesbloqueo
 ADVERTENCIA: No se selecciono un usuario
 jun 30, 2026 11:47:02 A.M. Controller.UsuarioController onDesbloqueo
 INFORMACIÓN: Usuario josuemc desbloqueado
+jun 30, 2026 11:57:28 A.M. Controller.loginController Iniciar
+ADVERTENCIA: Intento fallido de inicio del usuario karla
+jun 30, 2026 11:57:35 A.M. Controller.loginController Iniciar
+GRAVE: El usuario karla fue bloqueado por intentos
+jun 30, 2026 11:57:52 A.M. Controller.loginController Iniciar
+INFORMACIÓN: El Administrador josuemc Inicio Correctamente
+jun 30, 2026 11:57:58 A.M. Controller.UsuarioController onDesbloqueo
+INFORMACIÓN: Usuario karla desbloqueado
