@@ -3,10 +3,9 @@ package Controller;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Optional;
-import java.util.logging.FileHandler;
+
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.logging.SimpleFormatter;
 
 import DAO.DaoUsuario;
 import Error.UsuarioBloqueadoException;

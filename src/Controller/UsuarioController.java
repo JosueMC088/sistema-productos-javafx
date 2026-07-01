@@ -3,10 +3,9 @@ package Controller;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
-import java.util.logging.FileHandler;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import java.util.logging.SimpleFormatter;
+
 
 import DAO.DaoUsuario;
 import javafx.collections.FXCollections;
