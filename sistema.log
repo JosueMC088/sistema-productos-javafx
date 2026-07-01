@@ -12,3 +12,9 @@ jun 30, 2026 11:57:52 A.M. Controller.loginController Iniciar
 INFORMACIÓN: El Administrador josuemc Inicio Correctamente
 jun 30, 2026 11:57:58 A.M. Controller.UsuarioController onDesbloqueo
 INFORMACIÓN: Usuario karla desbloqueado
+jul 01, 2026 10:02:51 A.M. Controller.loginController Iniciar
+ADVERTENCIA: Intento fallido de inicio del usuario josuemc
+jul 01, 2026 10:03:05 A.M. Controller.loginController Iniciar
+GRAVE: El usuario josuemc fue bloqueado por intentos
+jul 01, 2026 10:03:12 A.M. Controller.loginController Iniciar
+GRAVE: El usuario josuemc fue bloqueado por intentos

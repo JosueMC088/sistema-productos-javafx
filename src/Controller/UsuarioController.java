@@ -5,8 +5,6 @@ import java.sql.SQLException;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
-
 import DAO.DaoUsuario;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
