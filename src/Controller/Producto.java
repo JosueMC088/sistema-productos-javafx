@@ -2,19 +2,22 @@ package Controller;
 
 public class Producto {
     private int id;
-    private boolean nombre;
+    private String nombre;
+    private Double precio;
     private int cantidad;
     private int usuario_id;
 
-    public Producto(int id, boolean nombre, int cantidad, int usuario_id) {
+    public Producto(int id, String nombre, Double precio, int cantidad, int usuario_id) {
         this.id = id;
         this.nombre = nombre;
+        this.precio = precio;
         this.cantidad = cantidad;
         this.usuario_id = usuario_id;
     }
 
-    public Producto(boolean nombre, int cantidad, int usuario_id) {
+    public Producto(String nombre, Double precio, int cantidad, int usuario_id) {
         this.nombre = nombre;
+        this.precio = precio;
         this.cantidad = cantidad;
         this.usuario_id = usuario_id;
     }
@@ -27,12 +30,20 @@ public class Producto {
         this.id = id;
     }
 
-    public boolean isNombre() {
+    public String getNombre() {
         return nombre;
     }
 
-    public void setNombre(boolean nombre) {
+    public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public Double getPrecio() {
+        return precio;
+    }
+
+    public void setPrecio(Double precio) {
+        this.precio = precio;
     }
 
     public int getCantidad() {
