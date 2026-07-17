@@ -53,18 +53,25 @@ public class loginController {
             if (resul.isPresent()) {
                 Usuario usuarioEncontrado = resul.get();
 
+                // Si el usuario esta bloqueado o no
                 if (usuarioEncontrado.isBloqueado()) {
                     throw new UsuarioBloqueadoException("El usuario " + usuario + " Esta bloqueado por seguridad");
                 }
+
+                // Revisar las credenciales
                 if (usuarioEncontrado.getPassword().equals(contraseña)) {
+
+                    // Control de roles
                     if (usuarioEncontrado.isAdmin()) {
                         milogger.log(Level.INFO, "El Administrador " + usuario + " Inicio Correctamente");
 
                         System.out.println("Vista de administrador..");
-                        cambiarPantalla("/View/VistaUsuario.fxml", "Produtos");
+                        cambiarPantalla("/View/VistaUsuario.fxml", "Usuarios Generales", usuario);
 
                     } else {
-                        System.out.println("Vista de usuario...");
+                        milogger.log(Level.INFO, "El Usuario " + usuario + " Inicio Correctamente");
+
+                        cambiarPantalla("/View/VistaProductos.fxml", "Productos de Tienda", usuario);
                     }
 
                 } else {
@@ -110,13 +117,21 @@ public class loginController {
 
     }
 
-    private void cambiarPantalla(String fxmlPath, String titulo) {
+    private void cambiarPantalla(String fxmlPath, String titulo, String nombreUsuario) {
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent root = loader.load();
 
             Stage stage = (Stage) btonEntrar.getScene().getWindow();
+
+            if (fxmlPath.equals("/View/VistaProductos.fxml")) {
+                // Obtenemos el controlador de esa vista
+                ProductosController controlador = loader.getController();
+                // Le pasamos el nombre de usuario
+                controlador.usuarioActual(nombreUsuario);
+
+            }
 
             Scene nuevaventana = new Scene(root);
             stage.setScene(nuevaventana);
@@ -125,6 +140,7 @@ public class loginController {
             stage.show();
 
         } catch (IOException e) {
+            e.printStackTrace();
             System.out.println(e.getMessage());
             Alert alert = new Alert(AlertType.WARNING);
             alert.setTitle("Error en Pantalla");
