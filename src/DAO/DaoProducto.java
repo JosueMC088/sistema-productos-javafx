@@ -12,7 +12,8 @@ import Controller.Producto;
 
 public class DaoProducto {
     private ConectarBD conectarbd = ConectarBD.getInstancia();
-    private String sacardatos = "SELECT * FROM productos ORDER BY id";
+    private static final String sacardatos = "SELECT * FROM productos ORDER BY id";
+    private static final String agregarDato = "INSERT INTO productos (nombre,precio,cantidad,usuario_id) VALUES(?,?,?,?)";
 
     public List<Producto> getProductos() throws SQLException {
         List<Producto> listProductos = new ArrayList<>();
@@ -34,6 +35,18 @@ public class DaoProducto {
 
         return listProductos;
 
+    }
+
+    public void agregarSQL(String nombre, double precio, int cantidad, int id_user) throws SQLException {
+        try (Connection con = conectarbd.conectar();
+                PreparedStatement stm = con.prepareStatement(agregarDato)) {
+            stm.setString(1, nombre);
+            stm.setDouble(2, precio);
+            stm.setInt(3, cantidad);
+            stm.setInt(4, id_user);
+            stm.executeUpdate();
+
+        }
     }
 
 }

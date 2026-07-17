@@ -44,8 +44,8 @@
             
             <!-- Se agregó onAction al botón para que ejecute tu método onagregar() -->
             <Button fx:id="btonAceptar" layoutX="14.0" layoutY="200.0" mnemonicParsing="false" onAction="#onagregar" prefHeight="40.0" prefWidth="115.0" text="Agregar" />
-            <Button fx:id="btonActualizar" layoutX="14.0" layoutY="266.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="115.0" text="Atualizar" />
-            <Button fx:id="btomBorrar" layoutX="147.0" layoutY="200.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="115.0" text="Borrar" />
+            <Button fx:id="btonActualizar" layoutX="14.0" layoutY="266.0" mnemonicParsing="false" onAction="#onActualizar" prefHeight="40.0" prefWidth="115.0" text="Atualizar" />
+            <Button fx:id="btomBorrar" layoutX="147.0" layoutY="200.0" mnemonicParsing="false" onAction="#onBorrar" prefHeight="40.0" prefWidth="115.0" text="Borrar" />
             <Label fx:id="textUsuario" layoutX="8.0" layoutY="9.0" text="Usuario: ">
                <font>
                   <Font size="19.0" />

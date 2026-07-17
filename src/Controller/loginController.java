@@ -29,6 +29,8 @@ public class loginController {
     @FXML
     private Button btonEntrar;
 
+    private Usuario usuarioEncontrado;
+
     @FXML
     private void Iniciar() throws IOException {
 
@@ -51,7 +53,7 @@ public class loginController {
             Optional<Usuario> resul = daoUser.buscarDato(usuario);
 
             if (resul.isPresent()) {
-                Usuario usuarioEncontrado = resul.get();
+                usuarioEncontrado = resul.get();
 
                 // Si el usuario esta bloqueado o no
                 if (usuarioEncontrado.isBloqueado()) {
@@ -129,7 +131,7 @@ public class loginController {
                 // Obtenemos el controlador de esa vista
                 ProductosController controlador = loader.getController();
                 // Le pasamos el nombre de usuario
-                controlador.usuarioActual(nombreUsuario);
+                controlador.usuarioActual(nombreUsuario, usuarioEncontrado.getId());
 
             }
 

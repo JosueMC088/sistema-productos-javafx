@@ -13,7 +13,7 @@ import Controller.Usuario;
 
 public class DaoUsuario {
     private ConectarBD conectarbd = ConectarBD.getInstancia();
-    private String sacarDatos = "SELECT * FROM usuarios";
+    private String sacarDatos = "SELECT * FROM usuarios ORDER BY id";
     private String buscardato = "SELECT * FROM usuarios WHERE nombre = ?";
     private String sql = "UPDATE usuarios " +
             "SET intentos = intentos + 1, " +
