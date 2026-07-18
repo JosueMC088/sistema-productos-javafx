@@ -31,6 +31,7 @@ public class loginController {
 
     private Usuario usuarioEncontrado;
 
+    // funcion de iniciar sesion con la credenciales
     @FXML
     private void Iniciar() throws IOException {
 
@@ -52,6 +53,7 @@ public class loginController {
             DaoUsuario daoUser = new DaoUsuario();
             Optional<Usuario> resul = daoUser.buscarDato(usuario);
 
+            // Confirmacion si el usuario existe
             if (resul.isPresent()) {
                 usuarioEncontrado = resul.get();
 
@@ -77,6 +79,7 @@ public class loginController {
                     }
 
                 } else {
+                    // Excepcion personalizada de bloqueo
                     daoUser.IncrementodeBloqueo(usuario);
 
                     milogger.log(Level.WARNING, "Intento fallido de inicio del usuario " + usuario);
@@ -99,7 +102,6 @@ public class loginController {
             }
 
         } catch (UsuarioBloqueadoException e) {
-
             milogger.log(Level.SEVERE, "El usuario " + usuario + " fue bloqueado por intentos");
             Alert alerta = new Alert(AlertType.WARNING);
             alerta.setTitle("Acceso Denegado");
@@ -119,6 +121,7 @@ public class loginController {
 
     }
 
+    // Cambio de pantalla
     private void cambiarPantalla(String fxmlPath, String titulo, String nombreUsuario) {
 
         try {

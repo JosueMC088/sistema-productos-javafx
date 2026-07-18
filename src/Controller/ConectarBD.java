@@ -6,6 +6,7 @@ import java.sql.SQLException;
 
 public class ConectarBD {
 
+    // Credenciales
     private static ConectarBD instancia;
     private String url = "jdbc:postgresql://localhost:5432/sistema_bancario";
     private String user = "postgres";

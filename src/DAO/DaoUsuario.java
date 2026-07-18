@@ -13,13 +13,13 @@ import Controller.Usuario;
 
 public class DaoUsuario {
     private ConectarBD conectarbd = ConectarBD.getInstancia();
-    private String sacarDatos = "SELECT * FROM usuarios ORDER BY id";
-    private String buscardato = "SELECT * FROM usuarios WHERE nombre = ?";
-    private String sql = "UPDATE usuarios " +
+    private static final String sacarDatos = "SELECT * FROM usuarios ORDER BY id";
+    private static final String buscardato = "SELECT * FROM usuarios WHERE nombre = ?";
+    private static final String sql = "UPDATE usuarios " +
             "SET intentos = intentos + 1, " +
             "    bloqueado = CASE WHEN intentos >= 3 THEN TRUE ELSE FALSE END " +
             "WHERE nombre = ? AND bloqueado = FALSE";
-    private String sqlUpdate = "UPDATE usuarios SET bloqueado =?,intentos=0 WHERe nombre = ?";
+    private static final String sqlUpdate = "UPDATE usuarios SET bloqueado =?,intentos=0 WHERe nombre = ?";
 
     public Optional<Usuario> buscarDato(String userBuscado) throws SQLException {
 

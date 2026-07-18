@@ -1,5 +1,6 @@
 package Controller;
 
+//Mapeo de la tabla usuarios
 public class Usuario {
     private int id;
     private String nombre;

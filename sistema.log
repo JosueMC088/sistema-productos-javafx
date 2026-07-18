@@ -14,3 +14,11 @@ jul 17, 2026 4:14:50 P.M. Controller.loginController Iniciar
 INFORMACIÓN: El Usuario karla Inicio Correctamente
 jul 17, 2026 5:10:58 P.M. Controller.loginController Iniciar
 INFORMACIÓN: El Usuario Leo Inicio Correctamente
+jul 18, 2026 12:51:10 P.M. Controller.loginController Iniciar
+ADVERTENCIA: Intento fallido de inicio del usuario Leo
+jul 18, 2026 12:51:30 P.M. Controller.loginController Iniciar
+INFORMACIÓN: El Usuario karla Inicio Correctamente
+jul 18, 2026 12:51:48 P.M. Controller.ProductosController onBorrar
+INFORMACIÓN: El usuario ID 2 borró el producto ID: 7
+jul 18, 2026 12:51:59 P.M. Controller.ProductosController onActualizar
+INFORMACIÓN: El usuario ID 2 actualizó el producto ID: 5

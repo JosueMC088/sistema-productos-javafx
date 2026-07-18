@@ -6,6 +6,8 @@ import java.util.logging.SimpleFormatter;
 
 public class GestorLog {
 
+    // Creacion la bitacora de reporde de Logger
+
     private static final Logger milogger = Logger.getLogger("sistema");
     static {
         try {

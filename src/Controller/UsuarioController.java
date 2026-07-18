@@ -54,10 +54,12 @@ public class UsuarioController implements Initializable {
         System.out.println("cambio de Pantalla");
     }
 
+    // Desbloqueo a personas por intentos| unidamentes rool admin
     @FXML
     private void onDesbloqueo() throws SQLException {
         Usuario seleccionado = tablaUsuario.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
+
             // registro en bitacora
             milogger.log(Level.WARNING, "No se selecciono un usuario");
 
@@ -79,8 +81,8 @@ public class UsuarioController implements Initializable {
     }
 
     @FXML
-    private void onrefrescar() {
-        System.out.println("cambio de Pantalla");
+    private void onrefrescar() throws SQLException {
+        refrescarTabla();
     }
 
     private void refrescarTabla() throws SQLException {
@@ -88,6 +90,7 @@ public class UsuarioController implements Initializable {
         listaActualizada.setAll(dao.sacarDatos());
     }
 
+    // Inicializa la tabla con datos
     @Override
     public void initialize(URL arg0, ResourceBundle arg1) {
         colId.setCellValueFactory(new PropertyValueFactory<>("id"));
