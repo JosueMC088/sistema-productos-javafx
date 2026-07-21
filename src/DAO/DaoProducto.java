@@ -7,8 +7,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import Controller.ConectarBD;
-import Controller.Producto;
+import Config.ConectarBD;
+import Model.Producto;
 
 public class DaoProducto {
     private ConectarBD conectarbd = ConectarBD.getInstancia();

@@ -22,3 +22,19 @@ jul 18, 2026 12:51:48 P.M. Controller.ProductosController onBorrar
 INFORMACIÓN: El usuario ID 2 borró el producto ID: 7
 jul 18, 2026 12:51:59 P.M. Controller.ProductosController onActualizar
 INFORMACIÓN: El usuario ID 2 actualizó el producto ID: 5
+jul 18, 2026 1:04:30 P.M. Controller.loginController Iniciar
+GRAVE: El servidor no responde
+jul 18, 2026 1:05:04 P.M. Controller.loginController Iniciar
+GRAVE: El servidor no responde
+jul 18, 2026 1:06:14 P.M. Controller.loginController Iniciar
+GRAVE: El servidor no responde
+jul 18, 2026 1:07:54 P.M. Controller.loginController Iniciar
+INFORMACIÓN: El Usuario karla Inicio Correctamente
+jul 21, 2026 2:55:47 P.M. Controller.loginController Iniciar
+INFORMACIÓN: El Administrador josuemc Inicio Correctamente
+jul 21, 2026 3:07:07 P.M. Controller.loginController Iniciar
+INFORMACIÓN: El Administrador josuemc Inicio Correctamente
+jul 21, 2026 3:07:15 P.M. Controller.UsuarioController onDesbloqueo
+ADVERTENCIA: No se selecciono un usuario
+jul 21, 2026 3:07:23 P.M. Controller.UsuarioController onDesbloqueo
+INFORMACIÓN: Usuario Leo desbloqueado

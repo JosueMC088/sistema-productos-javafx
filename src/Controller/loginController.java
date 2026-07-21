@@ -9,6 +9,7 @@ import java.util.logging.Logger;
 
 import DAO.DaoUsuario;
 import Error.UsuarioBloqueadoException;
+import Model.Usuario;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -18,6 +19,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
+import util.GestorLog;
 
 public class loginController {
 

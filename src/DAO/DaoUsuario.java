@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import Controller.ConectarBD;
-import Controller.Usuario;
+import Config.ConectarBD;
+import Model.Usuario;
 
 public class DaoUsuario {
     private ConectarBD conectarbd = ConectarBD.getInstancia();

@@ -1,4 +1,4 @@
-package Controller;
+package Model;
 
 //Mapeo de Producto
 public class Producto {

@@ -1,4 +1,4 @@
-package Controller;
+package Model;
 
 //Mapeo de la tabla usuarios
 public class Usuario {
