@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "main.java.App",
+            "projectName": "Practicando Temas_66228adb"
+        },
+        {
+            "type": "java",
             "name": "pruebas",
             "request": "launch",
             "mainClass": "pruebas",
