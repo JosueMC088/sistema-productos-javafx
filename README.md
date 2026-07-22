@@ -13,6 +13,32 @@ Características principales:
 
 - Privilegios de Administrador: Capacidad exclusiva para agregar nuevos usuarios y desbloquear cuentas comprometidas.
 
+## 📸 Capturas de Pantalla del Sistema
+
+### 1. Banner Principal
+
+<p align="center">
+  <img src="src/main/resources/img/Banners.png" width="600" alt="Banner Principal">
+</p>
+
+### 2. Pantalla de Login
+
+<p align="center">
+  <img src="src/main/resources/img/Loggin.png" width="500" alt="Pantalla de Login">
+</p>
+
+### 3. Vista de Administrador
+
+<p align="center">
+  <img src="src/main/resources/img/vista_administrador.png" width="500" alt="Vista Administrador">
+</p>
+
+### 4. Vista de Usuario General
+
+<p align="center">
+  <img src="src/main/resources/img/vista_usuario_general.png" width="500" alt="Vista Usuario General">
+</p>
+
 Las tablas usada en esta BD de prueba es:
 
 -- public.usuarios definition
