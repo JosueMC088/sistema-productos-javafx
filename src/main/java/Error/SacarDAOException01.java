@@ -1,4 +1,4 @@
-package main.java.Error;
+package Error;
 
 public class SacarDAOException01 extends ErrorException {
 

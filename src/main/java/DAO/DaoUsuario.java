@@ -1,4 +1,4 @@
-package main.java.DAO;
+package DAO;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import main.java.Config.ConectarBD;
-import main.java.Model.Usuario;
+import Config.ConectarBD;
+import Model.Usuario;
 
 public class DaoUsuario {
     private ConectarBD conectarbd = ConectarBD.getInstancia();

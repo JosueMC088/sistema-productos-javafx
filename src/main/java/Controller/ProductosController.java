@@ -1,4 +1,4 @@
-package main.java.Controller;
+package Controller;
 
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -10,6 +10,8 @@ import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import DAO.DaoProducto;
+import Model.Producto;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -19,9 +21,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.cell.PropertyValueFactory;
-import main.java.DAO.DaoProducto;
-import main.java.Model.Producto;
-import main.java.util.GestorLog;
+import util.GestorLog;
 
 public class ProductosController implements Initializable {
     private static final Logger milogger = GestorLog.getLogger(ProductosController.class);

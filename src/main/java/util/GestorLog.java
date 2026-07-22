@@ -1,4 +1,4 @@
-package main.java.util;
+package util;
 
 import java.util.logging.FileHandler;
 import java.util.logging.Logger;

@@ -12,3 +12,38 @@ Características principales:
 - Seguridad Proactiva: Bloqueo automático de cuentas tras ingresar contraseñas incorrectas.
 
 - Privilegios de Administrador: Capacidad exclusiva para agregar nuevos usuarios y desbloquear cuentas comprometidas.
+
+Las tablas usada en esta BD de prueba es:
+
+-- public.usuarios definition
+
+-- Drop table
+
+-- DROP TABLE public.usuarios;
+
+CREATE TABLE public.usuarios (
+id serial4 NOT NULL,
+nombre varchar(50) NOT NULL,
+"password" varchar(50) NOT NULL,
+"admin" bool DEFAULT false NULL,
+intentos int4 DEFAULT 0 NULL,
+bloqueado bool DEFAULT false NULL,
+CONSTRAINT usuarios_pkey PRIMARY KEY (id),
+CONSTRAINT usuarios_username_key UNIQUE (nombre)
+);
+
+-- public.productos definition
+
+-- Drop table
+
+-- DROP TABLE public.productos;
+
+CREATE TABLE public.productos (
+id serial4 NOT NULL,
+nombre varchar(100) NOT NULL,
+precio numeric(6, 2) NOT NULL,
+cantidad int4 NOT NULL,
+usuario_id int4 NOT NULL,
+CONSTRAINT productos_pkey PRIMARY KEY (id),
+CONSTRAINT fk_productos_usuario FOREIGN KEY (usuario_id) REFERENCES public.usuarios(id)
+);

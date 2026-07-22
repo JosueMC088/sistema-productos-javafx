@@ -1,0 +1,13 @@
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/App.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Config/ConectarBD.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Controller/ProductosController.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Controller/UsuarioController.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Controller/loginController.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/DAO/DaoProducto.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/DAO/DaoUsuario.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Error/ErrorException.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Error/SacarDAOException01.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Error/UsuarioBloqueadoException.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Model/Producto.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/Model/Usuario.java
+/home/josuemc/Documentos/Proyectos/Practicando Temas/src/main/java/util/GestorLog.java

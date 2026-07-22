@@ -1,4 +1,4 @@
-package main.java.Controller;
+package Controller;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -7,6 +7,9 @@ import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import DAO.DaoUsuario;
+import Error.UsuarioBloqueadoException;
+import Model.Usuario;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -16,10 +19,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Alert.AlertType;
 import javafx.stage.Stage;
-import main.java.DAO.DaoUsuario;
-import main.java.Error.UsuarioBloqueadoException;
-import main.java.Model.Usuario;
-import main.java.util.GestorLog;
+import util.GestorLog;
 
 public class loginController {
 

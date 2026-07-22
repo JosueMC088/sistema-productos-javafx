@@ -1,4 +1,4 @@
-package main.java.Model;
+package Model;
 
 //Mapeo de la tabla usuarios
 public class Usuario {
